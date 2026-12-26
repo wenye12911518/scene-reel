@@ -33,7 +33,7 @@ python -B -m unittest
 
 每个 scenes 元素需要 title、caption、percent（0 到 100，显示一位小数）、seconds（0.5 至 30）。每片 1 至 60 镜，时长取整到最近帧。标题和说明各限两行，请按预览精简。先核实字体、配音与数据授权。编码失败时不要使用残留文件，重新选择输出目录。
 
-可选 Skill 位于 skills/scene-reel。原创代码采用 [MITNC-1.0](LICENSE)，含使用主体限制。[依赖与致谢](NOTICE.md)
+可选 Skill 位于 skills/scene-reel。原创代码采用 [MIT 许可证](LICENSE)。[依赖与致谢](NOTICE.md)
 
 ## 本地部署与配置 · 数据动画制作
 
@@ -48,4 +48,4 @@ python -m pip install -r requirements.txt
 python reel.py demo.json output --font msyh.ttc
 ~~~
 
-仅使用可信的字体、音频和分镜。检查旁白、字幕、画面与转码器来源。不要在公共目录处理私人素材。 运行结果请存到仓库外或 private/。命令行功能无需智能体。MITNC-1.0 对使用主体有限制，见 [协议来源](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE)。
+仅使用可信的字体、音频和分镜。检查旁白、字幕、画面与转码器来源。不要在公共目录处理私人素材。 运行结果请存到仓库外或 private/。命令行功能无需智能体。
