@@ -53,3 +53,13 @@ python reel.py demo.json output --font msyh.ttc
 ~~~
 
 仅使用可信的字体、音频和分镜。检查旁白、字幕、画面与转码器来源。不要在公共目录处理私人素材。 运行结果请存到仓库外或 private/。命令行功能无需智能体。
+
+## 版本与演示 · v1.0.1
+
+查看由 demo.json 渲染的三段带字幕画面，每秒 24 帧。
+
+[下载与校验](https://github.com/wenye12911518/scene-reel/releases/tag/v1.0.1) · [MP4](https://github.com/wenye12911518/scene-reel/releases/download/v1.0.1/demo.mp4) · [PNG](https://github.com/wenye12911518/scene-reel/releases/download/v1.0.1/preview.png)
+
+![查看由 demo.json 渲染的三段带字幕画面，每秒 24 帧。](https://github.com/wenye12911518/scene-reel/releases/download/v1.0.1/preview.png)
+
+[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md)

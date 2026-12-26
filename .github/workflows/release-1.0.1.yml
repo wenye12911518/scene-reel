@@ -1,0 +1,89 @@
+name: Publish v1.0.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-1.0.1.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.repository == 'wenye12911518/scene-reel' && startsWith(github.event.head_commit.message, 'Release v1.0.1')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare demo dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+      - name: Archive tracked files and test the extracted release
+        run: |
+          set -eu
+          mkdir dist
+          git archive --format=zip --prefix=scene-reel/ -o dist/scene-reel-v1.0.1.zip HEAD
+          unzip -q dist/scene-reel-v1.0.1.zip -d check
+          cd check/scene-reel
+          grep -qx 'MIT License' LICENSE
+          python -m pip install -r requirements.txt
+          python -B -m unittest -v
+          python -B reel.py demo.json output --font /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+          cp output/film.mp4 demo.mp4
+          cp output/preview.png preview.png
+          cp preview.png demo.mp4 ../../dist/
+          ffprobe -v error -show_entries stream=codec_name,width,height,duration demo.mp4
+          cd ../../dist
+          sha256sum *.zip preview.png demo.mp4 > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-files
+          path: dist/
+          retention-days: 7
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-files
+          path: dist
+      - name: Create release and verify published files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          test "$(gh api repos/$GH_REPO/commits/main --jq .sha)" = "$GITHUB_SHA"
+          if gh api repos/$GH_REPO/git/ref/tags/v1.0.1 >/dev/null 2>&1; then
+            echo "Refusing to replace existing tag"
+            exit 1
+          fi
+          cat > notes.md <<'EOF'
+          **MIT License · Python 3.12**
+
+          Watch the three scenes from demo.json rendered with captions at 24 fps. 查看由 demo.json 渲染的三段带字幕画面，每秒 24 帧。
+
+          - Standard MIT for original work. See LICENSE and NOTICE.md for scope and credits.
+          - Updated bilingual guides, automated tests, issue templates, contribution guide and roadmap.
+          - 本版原创内容采用标准 MIT，保留第三方声明。新增贡献指南、反馈模板、路线图及实测演示。历史 v1.0.0 保持原样。
+
+          Download **scene-reel-v1.0.1.zip**, preview.png, demo.mp4 and SHA256SUMS.txt into one directory. Run `sha256sum -c SHA256SUMS.txt` there before extracting. On Windows compare `Get-FileHash .\scene-reel-v1.0.1.zip -Algorithm SHA256` with the ZIP entry. GitHub's automatic source downloads are separate.
+
+          请下载自定义 ZIP、截图、演示和校验清单。核对后解压，在 scene-reel 目录按 README 运行。校验值不适用于 GitHub 自动生成的源码包。
+
+          Install Pillow, FFmpeg with libx264 and a licensed CJK font separately. 需另装 Pillow、带 libx264 的 FFmpeg 和中文字体。
+
+          [Quick start](https://github.com/wenye12911518/scene-reel/blob/v1.0.1/README_EN.md) · [中文说明](https://github.com/wenye12911518/scene-reel/blob/v1.0.1/README.md) · [Demo](https://github.com/wenye12911518/scene-reel/releases/download/v1.0.1/demo.mp4)
+          EOF
+          gh release create v1.0.1 dist/* --target "$GITHUB_SHA" --latest --title "Scene Reel v1.0.1" --notes-file notes.md
+          gh release download v1.0.1 --dir verify
+          (cd verify && sha256sum -c SHA256SUMS.txt)

@@ -38,3 +38,13 @@ Demo row 6 has **8.2×** the historical median views and a **5%** save rate (41 
 No `story.json` with your own data? Check for at least five earlier records in the same group, known observation hours and a save count on a shortlisted spike. To test rendering independently, use `scene-reel/demo.json`. [Extended workflow in Chinese](WORKFLOW.md)
 
 Original work is under the [MIT License](LICENSE). See [credits](NOTICE.md), [security](SECURITY.md) and [Chinese documentation](README.md).
+
+## Release and demo · v1.0.1
+
+Watch the three scenes from demo.json rendered with captions at 24 fps.
+
+[Downloads and checksums](https://github.com/wenye12911518/scene-reel/releases/tag/v1.0.1) · [MP4](https://github.com/wenye12911518/scene-reel/releases/download/v1.0.1/demo.mp4) · [PNG](https://github.com/wenye12911518/scene-reel/releases/download/v1.0.1/preview.png)
+
+![Watch the three scenes from demo.json rendered with captions at 24 fps.](https://github.com/wenye12911518/scene-reel/releases/download/v1.0.1/preview.png)
+
+[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md)
