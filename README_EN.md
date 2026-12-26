@@ -1,5 +1,9 @@
 # scene-reel
 
+[![Tests](https://github.com/wenye12911518/scene-reel/actions/workflows/tests.yml/badge.svg)](https://github.com/wenye12911518/scene-reel/actions/workflows/tests.yml) · [中文](README.md)
+
+[Codex Practical Skills](https://github.com/wenye12911518/codex-practical-skills) packaged this project for a [release check](https://github.com/wenye12911518/codex-practical-skills/blob/main/CASE_STUDY.md) covering extraction, unit tests and a four-second render.
+
 Render percentage cards, captions and an animated progress bar from local storyboards.
 
 JSON → layout → Pillow frames → FFmpeg → video, captions and contact sheet

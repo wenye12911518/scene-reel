@@ -1,5 +1,9 @@
 # Scene Reel · 把数据分镜做成短片
 
+[![Tests](https://github.com/wenye12911518/scene-reel/actions/workflows/tests.yml/badge.svg)](https://github.com/wenye12911518/scene-reel/actions/workflows/tests.yml) · [English](README_EN.md)
+
+使用 [Codex Practical Skills](https://github.com/wenye12911518/codex-practical-skills) 对本项目进行打包、解包和单元测试。[查看发布验证与 4 秒短片复现步骤](https://github.com/wenye12911518/codex-practical-skills/blob/main/CASE_STUDY.md)。
+
 用 Codex 或其他获许可的助手按 demo.json 编排分镜，再由本地渲染器生成动画百分比、字幕、进度条和预览拼图。渲染本身无需模型或 API。适合数据解说与复盘，暂不生成写实人物、任意场景或语音。
 
 ## 与 Viral Lens 联动
