@@ -2,7 +2,22 @@
 
 用 Codex 或其他获许可的助手按 demo.json 编排分镜，再由本地渲染器生成动画百分比、字幕、进度条和预览拼图。渲染本身无需模型或 API。适合数据解说与复盘，暂不生成写实人物、任意场景或语音。
 
-**配合 Viral Lens 使用**　把历史表现异常的记录直接变成数据卡。分镜携带必要数字，省去二次录入。[联动教程、实测样例与 AI 提示词](WORKFLOW.md)
+## 与 Viral Lens 联动
+
+用 [Viral Lens](https://github.com/wenye12911518/viral-lens) 从视频统计中生成 `story.json`，替代手写的 `demo.json`。Scene Reel 只读取分镜，不需要原始 CSV。
+
+将两个项目目录命名为 `viral-lens` 和 `scene-reel`，放在同一父目录。**在父目录运行**以下命令。准备 Python 3.12 和支持 libx264 的 FFmpeg，将 FFmpeg 加入 PATH。Windows 示例使用微软雅黑，其他环境请将 `msyh.ttc` 换成有权使用的中文字体路径。再次运行时将所有 `run01` 换成新目录名。
+
+~~~sh
+python -m pip install -r scene-reel/requirements.txt
+python viral-lens/lens.py viral-lens/demo.csv run01/analysis
+python scene-reel/reel.py run01/analysis/story.json run01/vertical --font msyh.ttc
+python scene-reel/reel.py run01/analysis/story.json run01/horizontal --font msyh.ttc --wide
+~~~
+
+示例第 6 条记录的播放量为历史中位数的 **8.2 倍**，收藏率为 **5%**（41 ÷ 820）。`run01/vertical` 和 `run01/horizontal` 各生成一段 4 秒的 `film.mp4`、字幕 `film.srt` 和预览图 `preview.png`。
+
+若自有数据没有生成 `story.json`，检查同组是否有至少 5 条历史记录、是否填写观察小时，以及入选的异常增长记录是否有收藏数。可先用 `scene-reel/demo.json` 测试渲染。[查看联动教程和 AI 提示词](WORKFLOW.md)
 
 ## 快速开始
 
